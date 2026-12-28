@@ -29,6 +29,7 @@ public class DashboardController {
     private TextField professorField;
     private TextField roomField;
     private Button submit;
+    private Label error;
 
     @FXML
     public void handleDashboard(){
@@ -66,15 +67,27 @@ public class DashboardController {
             roomField = new TextField(),
                 submit = new Button("Add Course")
             );
+        error = new Label("All fields must be filled!");
         submit.setOnAction(e -> handleSubmit());
 
     }
 
     @FXML
     public void handleSubmit(){
-        Course newCourse = new Course(coursecodeField.getText(), coursenameField.getText()
-                , professorField.getText(), roomField.getText());
-        courseManager.addCourse(newCourse);
+        if ((coursecodeField.getText().isBlank() || coursenameField.getText().isBlank() ||
+                professorField.getText().isBlank() || roomField.getText().isBlank())) {
+            if (!centerContent.getChildren().contains(error)) {
+                centerContent.getChildren().add(error);
+            }
+        }
+        else {
+            if (centerContent.getChildren().contains(error)) {
+                centerContent.getChildren().remove(error);
+            }
+            Course newCourse = new Course(coursecodeField.getText(), coursenameField.getText()
+                    , professorField.getText(), roomField.getText());
+            courseManager.addCourse(newCourse);
+        }
     }
 
     @FXML
