@@ -1,3 +1,5 @@
+import model.Assessment;
+import model.Course;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<BorderPane
+        xmlns="http://javafx.com/javafx/26"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="controller.DashboardController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <top>
+        <Label text = "Course Companion" BorderPane.alignment="CENTER" style = "-fx-font-size: 24px;"/>
+    </top>
+
+    <left>
+        <VBox spacing="10">
+            <Button fx:id = "dashboardButton" onAction = "#handleDashboard" text = "Dashboard" style =  "-fx-font-size: 16px;"/>
+            <Button fx:id = "coursesButton" onAction = "#handleCourses" text = "My Courses" style =  "-fx-font-size: 16px;"/>
+            <Button fx:id = "addCourseButton" onAction = "#handleAddingCourses" text = "Add Course" style =  "-fx-font-size: 16px;"/>
+            <Button fx:id = "settingsButton" onAction = "#handleSettings" text = "Settings" style =  "-fx-font-size: 16px;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox>
+                <VBox
+                        fx:id = "dashboardContent" spacing = "15" >
+                        <Label text = "Welcome to Course Companion!" style = "-fx-font-size: 20px;"/>
+                        <Label text = "Upcoming Assessments:" style = "-fx-font-size: 20px;"/>
+                </VBox>
+                <VBox
+                        fx:id = "centerContent" spacing = "15" >
+                </VBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,94 @@
+package controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.VBox;
+import model.CourseManager;
+import model.Course;
+import java.util.List;
+
+public class DashboardController {
+    @FXML
+    private VBox centerContent;
+    @FXML
+    private VBox dashboardContent;
+    @FXML
+    private Button dashboardButton;
+    @FXML
+    private Button coursesButton;
+    @FXML
+    private Button addCourseButton;
+    @FXML
+    private Button settingsButton;
+    private CourseManager courseManager;
+    private TextField coursecodeField;
+    private TextField coursenameField;
+    private TextField professorField;
+    private TextField roomField;
+    private Button submit;
+
+    @FXML
+    public void handleDashboard(){
+        centerContent.getChildren().clear();
+        dashboardContent.setVisible(true);
+        centerContent.setVisible(false);
+    }
+
+    @FXML
+    public void handleCourses(){
+        centerContent.getChildren().clear();
+        List<Course> courses = courseManager.getCourses();
+        for (Course c: courses){
+            Label course = new Label(c.getCourseCode() + ": " + c.getCourseName() + ":" + c.getProfessor() + ": " + c.getRoom());
+            centerContent.getChildren().add(course);
+        }
+        centerContent.setVisible(true);
+        dashboardContent.setVisible(false);
+    }
+
+    @FXML
+    public void handleAddingCourses(){
+        dashboardContent.setVisible(false);
+        centerContent.setVisible(true);
+        centerContent.getChildren().clear();
+
+        centerContent.getChildren().addAll(
+            new Label("Enter Course Code: "),
+            coursecodeField = new TextField(),
+            new Label("Enter Course Name: "),
+            coursenameField = new TextField(),
+            new Label("Enter Professor Name: "),
+            professorField = new TextField(),
+            new Label("Enter Room: "),
+            roomField = new TextField(),
+                submit = new Button("Add Course")
+            );
+        submit.setOnAction(e -> handleSubmit());
+
+    }
+
+    @FXML
+    public void handleSubmit(){
+        Course newCourse = new Course(coursecodeField.getText(), coursenameField.getText()
+                , professorField.getText(), roomField.getText());
+        courseManager.addCourse(newCourse);
+    }
+
+    @FXML
+    public void handleSettings(){
+
+    }
+
+    @FXML
+    public void initialize(){
+        courseManager = new CourseManager();
+
+        dashboardContent.setVisible(true);
+        centerContent.setVisible(false);
+    }
+}
+
+

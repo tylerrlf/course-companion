@@ -1,10 +1,10 @@
-# Course Companion
+# model.Course Companion
 
 A course management and grade tracking application built with Java.
 
 ## Overview
 
-Course Companion is an application designed to help university students
+model.Course Companion is an application designed to help university students
 manage their courses, track assessment grades, and calculate their
 academic progress.
 
