@@ -1,6 +1,7 @@
 package controller;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -41,9 +42,18 @@ public class DashboardController {
     public void handleCourses(){
         centerContent.getChildren().clear();
         List<Course> courses = courseManager.getCourses();
+        if (courses.isEmpty()){
+        centerContent.getChildren().add(new Label("You haven't added any courses yet!"));
+        }
         for (Course c: courses){
-            Label course = new Label(c.getCourseCode() + ": " + c.getCourseName() + ":" + c.getProfessor() + ": " + c.getRoom());
-            centerContent.getChildren().add(course);
+            VBox courseTemplate = new VBox(10);
+            courseTemplate.setPadding(new Insets(15));
+            courseTemplate.setStyle("-fx-background-color: #D3D3D3 ; -fx-background-radius: 15; -fx-border-radius: 15; -fx-border-color: #000000");
+            courseTemplate.getChildren().add(new Label(c.getCourseCode()));
+            courseTemplate.getChildren().add(new Label(c.getCourseName()));
+            courseTemplate.getChildren().add(new Label(c.getProfessor()));
+            courseTemplate.getChildren().add(new Label(c.getRoom()));
+            centerContent.getChildren().add(courseTemplate);
         }
         centerContent.setVisible(true);
         dashboardContent.setVisible(false);
