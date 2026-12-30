@@ -4,7 +4,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 import model.CourseManager;
 import model.Course;
@@ -86,7 +85,12 @@ public class DashboardController {
             }
             Course newCourse = new Course(coursecodeField.getText(), coursenameField.getText()
                     , professorField.getText(), roomField.getText());
-            courseManager.addCourse(newCourse);
+            if (courseManager.addCourse(newCourse)) {
+                handleCourses();
+            }
+            else{
+                centerContent.getChildren().add(new Label("Unable to add course!"));
+            }
         }
     }
 
