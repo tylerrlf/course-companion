@@ -35,6 +35,11 @@
                 <VBox
                         fx:id = "centerContent" spacing = "15" >
                 </VBox>
+                <VBox
+                        fx:id = "courseDetailContent" spacing = "15" visible = "false">
+
+
+                </VBox>
         </VBox>
     </center>
 </BorderPane>

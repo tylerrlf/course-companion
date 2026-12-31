@@ -30,17 +30,29 @@ public class DashboardController {
     private TextField roomField;
     private Button submit;
     private Label error;
+    @FXML
+    private VBox courseDetailContent;
 
     @FXML
     public void handleDashboard(){
         centerContent.getChildren().clear();
-        dashboardContent.setVisible(true);
         centerContent.setVisible(false);
+        centerContent.setManaged(false);
+        dashboardContent.setVisible(true);
+        dashboardContent.setManaged(true);
+        courseDetailContent.setVisible(false);
+        courseDetailContent.setManaged(false);
     }
 
     @FXML
     public void handleCourses(){
         centerContent.getChildren().clear();
+        centerContent.setVisible(true);
+        centerContent.setManaged(true);
+        dashboardContent.setVisible(false);
+        dashboardContent.setManaged(false);
+        courseDetailContent.setVisible(false);
+        courseDetailContent.setManaged(false);
         List<Course> courses = courseManager.getCourses();
         if (courses.isEmpty()){
         centerContent.getChildren().add(new Label("You haven't added any courses yet!"));
@@ -54,15 +66,40 @@ public class DashboardController {
             courseTemplate.getChildren().add(new Label(c.getProfessor()));
             courseTemplate.getChildren().add(new Label(c.getRoom()));
             centerContent.getChildren().add(courseTemplate);
+            courseTemplate.setOnMouseClicked(e -> showCourseDetail(c));
         }
-        centerContent.setVisible(true);
+    }
+
+    @FXML
+    public void showCourseDetail(Course c){
+        centerContent.setVisible(false);
+        centerContent.setManaged(false);
         dashboardContent.setVisible(false);
+        dashboardContent.setManaged(false);
+        courseDetailContent.setVisible(true);
+        courseDetailContent.setManaged(true);
+
+        Button returnToCourses = new Button("Back to Courses");
+
+        courseDetailContent.getChildren().clear();
+        courseDetailContent.getChildren().add(returnToCourses);
+        courseDetailContent.getChildren().add(new Label("Course Code: " + c.getCourseCode()));
+        courseDetailContent.getChildren().add(new Label("Course Name: " + c.getCourseName()));
+        courseDetailContent.getChildren().add(new Label("Professor: " + c.getProfessor()));
+        courseDetailContent.getChildren().add(new Label("Room: " + c.getRoom()));
+
+        returnToCourses.setOnMouseClicked(e -> handleCourses());
+
     }
 
     @FXML
     public void handleAddingCourses(){
-        dashboardContent.setVisible(false);
         centerContent.setVisible(true);
+        centerContent.setManaged(true);
+        dashboardContent.setVisible(false);
+        dashboardContent.setManaged(false);
+        courseDetailContent.setVisible(false);
+        courseDetailContent.setManaged(false);
         centerContent.getChildren().clear();
 
         centerContent.getChildren().addAll(
@@ -114,7 +151,11 @@ public class DashboardController {
         courseManager = new CourseManager();
 
         dashboardContent.setVisible(true);
+        dashboardContent.setManaged(true);
         centerContent.setVisible(false);
+        centerContent.setManaged(false);
+        courseDetailContent.setVisible(false);
+        courseDetailContent.setManaged(false);
     }
 }
 
